@@ -8,6 +8,8 @@ Labo is a lab management system for university and research labs. It handles ins
 
 ---
 
+> **Windows users:** see [docs/Labo-Run-on-Windows.pdf](docs/Labo-Run-on-Windows.pdf) for a step-by-step guide from a fresh PC.
+
 ## Run it
 
 ### Everything in Docker (recommended)

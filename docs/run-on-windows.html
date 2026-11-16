@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Labo — Run it on Windows</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #14151a; margin: 0; }
+  h1 { font: 400 30pt/1 Georgia, "Times New Roman", serif; letter-spacing: -0.02em; margin: 0 0 4px; }
+  h1 i { color: #e8590c; }
+  .sub { color: #6b6a65; margin: 0 0 18px; }
+  h2 { font: 400 17pt/1.1 Georgia, serif; margin: 22px 0 8px; padding-top: 12px; border-top: 1px solid #e3e1da; display: flex; align-items: baseline; gap: 10px; }
+  h2 .n { font: 600 9pt "Consolas", monospace; color: #e8590c; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; }
+  p { margin: 4px 0 8px; }
+  ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code, pre { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  code { background: #f1efe9; border: 1px solid #e3e1da; border-radius: 3px; padding: 0 4px; }
+  pre { background: #14151a; color: #f6f5f1; border-radius: 6px; padding: 9px 12px; margin: 6px 0 10px; white-space: pre-wrap; line-height: 1.55; }
+  pre .c { color: #9b998f; }
+  .box { border: 1px solid #e3e1da; border-left: 3px solid #e8590c; border-radius: 4px; padding: 8px 12px; background: #faf9f6; margin: 10px 0; }
+  .ok { border-left-color: #2f7d5b; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10pt; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #e3e1da; vertical-align: top; }
+  th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6a65; font-weight: 600; }
+  a { color: #14151a; }
+  .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font: 18pt Georgia, serif; }
+  .avoid { break-inside: avoid; }
+  .muted { color: #6b6a65; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14151a"/><path d="M10 6.5h7.5v6.2l6.9 11.6a1 1 0 0 1-.86 1.5H10Z" fill="none" stroke="#f6f5f1" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19.2h11.1l3.3 5.1a1 1 0 0 1-.86 1.5H10Z" fill="#e8590c"/><path d="M8.6 6.5h10.3" stroke="#f6f5f1" stroke-width="2.1" stroke-linecap="round"/></svg>
+    Labo
+  </div>
+  <h1>Run Labo on a <i>Windows PC</i></h1>
+  <p class="sub">A short guide that starts from a fresh computer. Path A (Docker) is the easiest and is all you need to use the app. Path B is for editing the code.</p>
+
+  <h2><span class="n">01</span> Install the tools (one time only)</h2>
+  <table class="avoid">
+    <tr><th>Tool</th><th>Where to get it</th><th>Needed for</th></tr>
+    <tr><td><b>Docker Desktop</b></td><td><a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></td><td>Path A and B</td></tr>
+    <tr><td><b>Node.js 22 LTS</b></td><td><a href="https://nodejs.org">nodejs.org</a> → the “LTS” button</td><td>Path B only</td></tr>
+    <tr><td><b>Git</b> (optional)</td><td><a href="https://git-scm.com/download/win">git-scm.com/download/win</a></td><td>Only if you clone from GitHub instead of using the zip</td></tr>
+  </table>
+  <ol>
+    <li><b>Docker Desktop:</b> run the installer and keep <b>“Use WSL 2”</b> ticked. Restart the PC when it asks.</li>
+    <li>Open <b>Docker Desktop</b> from the Start menu and wait until the bottom-left corner says <b>Engine running</b>. If it asks you to update WSL, open PowerShell <i>as Administrator</i>, run <code>wsl --update</code> and restart.</li>
+    <li><b>Node.js</b> (Path B only): run the installer with the default options.</li>
+  </ol>
+  <p>To check that everything is installed, open <b>PowerShell</b> (Start menu → type “PowerShell”) and run:</p>
+  <pre>docker --version
+node -v        <span class="c"># should print v22.x (Path B only)</span></pre>
+
+  <h2><span class="n">02</span> Get the project</h2>
+  <p>Right-click <code>labo.zip</code> → <b>Extract All…</b> → extract it into your <b>Documents</b> folder. You should now have <code>Documents\labo</code>.</p>
+  <p class="muted">Or, with Git: <code>git clone https://github.com/Keba777/labo.git</code></p>
+  <p>Open PowerShell <b>inside the project folder</b>:</p>
+  <pre>cd $HOME\Documents\labo</pre>
+  <p class="muted">Tip: in File Explorer, open the <code>labo</code> folder, click the address bar, type <code>powershell</code> and press Enter.</p>
+
+  <h2><span class="n">03</span> Path A — run everything with Docker (recommended)</h2>
+  <pre><span class="c"># 1. Build and start (the first time takes 5–10 minutes)</span>
+docker compose up --build -d
+
+<span class="c"># 2. Load the demo data (labs, instruments, people, samples)</span>
+docker compose exec api node dist/seed.js</pre>
+  <div class="box ok">Open <b>http://localhost:8090</b> in your browser and click <b>Open the demo</b>.<br>
+  Emails the app sends are captured at <b>http://localhost:8036</b>.</div>
+
+  <table class="avoid">
+    <tr><th>To…</th><th>Run</th></tr>
+    <tr><td>Stop the app</td><td><code>docker compose down</code></td></tr>
+    <tr><td>Start it again later</td><td><code>docker compose up -d</code> (no rebuild needed)</td></tr>
+    <tr><td>Reset the demo data</td><td><code>docker compose exec api node dist/seed.js</code></td></tr>
+    <tr><td>See what's running</td><td><code>docker compose ps</code></td></tr>
+    <tr><td>After changing the code</td><td><code>docker compose up --build -d</code></td></tr>
+  </table>
+
+  <h2 class="avoid"><span class="n">04</span> Path B — developer mode (live reload while you edit)</h2>
+  <p>The database, Redis and the mail catcher still run in Docker. The API and website run with Node so code changes show up instantly. You need <b>three PowerShell windows</b>, all opened in the <code>labo</code> folder.</p>
+  <p><b>One-time fix for PowerShell:</b> Windows blocks npm scripts by default. Run this once:</p>
+  <pre>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</pre>
+
+  <h3>Window 1 — database + API</h3>
+  <pre>docker compose up -d mongo redis mailpit
+cd apps\api
+$env:MONGOMS_DISABLE_POSTINSTALL=1   <span class="c"># skips a large test-only download</span>
+npm install
+npm run seed        <span class="c"># demo data</span>
+npm run dev         <span class="c"># API on http://localhost:4200 — leave it running</span></pre>
+
+  <h3>Window 2 — background jobs (reminders, no-shows, emails)</h3>
+  <pre>cd apps\api
+npm run dev:worker</pre>
+
+  <h3>Window 3 — website</h3>
+  <pre>cd apps\web
+npm install
+npm run dev         <span class="c"># open http://localhost:3200</span></pre>
+  <p class="muted">Stop any window with <b>Ctrl + C</b>. If Path A is also running, stop it first (<code>docker compose down</code>) so the two copies don't compete, then start the three containers again as shown in window 1.</p>
+
+  <h2 class="avoid"><span class="n">05</span> Demo accounts</h2>
+  <p>Every account uses the password <b><code>labo1234</code></b>. The login page also has one-click buttons.</p>
+  <table class="avoid">
+    <tr><th>Email</th><th>Role</th><th>Try</th></tr>
+    <tr><td>yonas@labo.dev</td><td>Lab manager</td><td>Approve bookings, certify people, settings</td></tr>
+    <tr><td>liya@labo.dev</td><td>Student</td><td>Book a certified instrument, check in</td></tr>
+    <tr><td>meron@labo.dev</td><td>Technician</td><td>Maintenance board, receive stock</td></tr>
+    <tr><td>dawit@labo.dev</td><td>Researcher</td><td>Projects, register samples</td></tr>
+    <tr><td>rahel@labo.dev</td><td>Auditor</td><td>Read-only, verify the audit chain</td></tr>
+    <tr><td>hanna@labo.dev</td><td>Administrator</td><td>Both labs</td></tr>
+  </table>
+
+  <h2 class="avoid"><span class="n">06</span> If something goes wrong</h2>
+  <table class="avoid">
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td><code>docker</code> “cannot connect” / “pipe not found”</td><td>Docker Desktop isn't running. Open it and wait for <b>Engine running</b>.</td></tr>
+    <tr><td>WSL / virtualization error</td><td>In an Administrator PowerShell run <code>wsl --update</code>, then restart. If it still fails, turn on <b>Virtualization</b> in the BIOS.</td></tr>
+    <tr><td>“port is already allocated”</td><td>Another program uses that port (8090, 27037, 6399, 8036). Close it, or change the left number of that port in <code>docker-compose.yml</code>.</td></tr>
+    <tr><td><code>npm.ps1 cannot be loaded</code></td><td>Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</td></tr>
+    <tr><td>Login fails or pages are empty</td><td>Load the demo data again (step 03 or window 1).</td></tr>
+    <tr><td>Build fails while downloading</td><td>Check your internet connection and run the same command again — it resumes.</td></tr>
+    <tr><td>Page looks outdated after a code change (Path A)</td><td><code>docker compose up --build -d</code></td></tr>
+  </table>
+</body>
+</html>
