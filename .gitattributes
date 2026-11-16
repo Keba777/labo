@@ -1,0 +1,5 @@
+# Keep LF endings so shell scripts and Docker files work when cloned on Windows.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.svg text eol=lf

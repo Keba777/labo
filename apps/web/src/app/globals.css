@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/*
+ * Labo design tokens — "lab notebook meets instrument panel".
+ * Paper + ink, one signal-orange accent, hairlines instead of shadows.
+ */
+:root {
+  --paper: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --ink: #14151a;
+  --ink-2: #3a3b40;
+  --muted: #6b6a65;
+  --faint: #9a988f;
+  --line: #e3e1da;
+  --line-2: #d3d0c6;
+  --accent: #e8590c;
+  --accent-soft: #fdeee4;
+  --ok: #2f7d5b;
+  --ok-soft: #e6f2ec;
+  --info: #2a5db0;
+  --info-soft: #e7eefa;
+  --warn: #a8690f;
+  --warn-soft: #faf0dc;
+  --danger: #b42318;
+  --danger-soft: #fbe9e7;
+  --grid: rgba(20, 21, 26, 0.045);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0f1012;
+  --surface: #16171a;
+  --surface-2: #1d1e22;
+  --ink: #eceae4;
+  --ink-2: #c9c7c0;
+  --muted: #8e8c85;
+  --faint: #66655f;
+  --line: #26272b;
+  --line-2: #34353b;
+  --accent: #f07a35;
+  --accent-soft: #2a1a10;
+  --ok: #5fb78d;
+  --ok-soft: #13241c;
+  --info: #79a3ea;
+  --info-soft: #131c2b;
+  --warn: #e0a64a;
+  --warn-soft: #261d0e;
+  --danger: #ef6b5f;
+  --danger-soft: #2b1412;
+  --grid: rgba(236, 234, 228, 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent); }
+    50% { box-shadow: 0 0 0 4px color-mix(in oklab, currentColor 0%, transparent); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* tabular numerals everywhere numbers line up */
+  table, .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  * {
+    border-color: var(--line);
+  }
+}
+
+@layer utilities {
+  /* lab-notebook graph paper */
+  .graph-paper {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hairline {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: QR label sheets */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; }
+}
